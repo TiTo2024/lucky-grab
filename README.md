@@ -1,119 +1,117 @@
-# 🕹️ LUCKY GRAB — QR 럭키드로우 (인형뽑기 · 태블릿 웹 & 로컬 서버 겸용)
+# 🕹️ LUCKY GRAB — QR-Controlled Lucky Draw (Claw Machine · Tablet Web & Local Server)
 
-큰 화면(태블릿·TV·PC)에 인형뽑기 기계를 띄워 두면:
-1. **태블릿 화면 터치 패드**로 화면에서 직접 방향키와 `GRAB!` 버튼을 눌러 뽑거나,
-2. 참가자가 자기 스마트폰으로 화면의 **QR 코드**를 스캔해서 집게를 움직이고 `GRAB` 버튼으로 경품을 뽑을 수 있습니다.
+Set up the claw machine on a large screen (tablet, TV, or PC):
 
-**Draw-it과 동일하게 서버 없이도(GitHub Pages 정적 웹)** 바로 작동하며, 태블릿과 손님 스마트폰이 **같은 와이파이가 아니어도(LTE/5G)** `ntfy.sh` 공개 중계를 통해 실시간으로 연결됩니다!
+1. Use the **on-screen touch pad** to move the claw and press `GRAB!`, or
+2. Let guests scan the screen's **QR code** with their phones to control the claw and grab a prize.
+
+Like Draw-it, the game can also run without a server as a **static website on GitHub Pages**. The tablet and guests' phones can connect in real time through the public `ntfy.sh` relay, even when they are on different Wi-Fi networks (for example, Wi-Fi and LTE/5G).
 
 ---
 
-## 🌐 1. 태블릿·웹에서 바로 실행하기 (설치 필요 없음)
+## 🌐 1. Play in a browser (no installation required)
 
-| 화면 | 접속 주소 |
+| Screen | URL |
 | --- | --- |
-| **메인 인형뽑기 (태블릿·큰 화면)** | <https://iamakmi.github.io/lucky-grab/> |
-| **스마트폰 컨트롤러** | `https://iamakmi.github.io/lucky-grab/controller.html?room=<방코드>` (QR 스캔 시 자동 연결) |
-| **관리자 페이지** | <https://iamakmi.github.io/lucky-grab/admin.html> |
+| **Main claw machine (tablet or large screen)** | <https://iamakmi.github.io/lucky-grab/> |
+| **Phone controller** | `https://iamakmi.github.io/lucky-grab/controller.html?room=<room-code>` (the QR code connects automatically) |
+| **Admin page** | <https://iamakmi.github.io/lucky-grab/admin.html> |
 
-### 주요 기능
-- **🎮 태블릿 직접 터치 조작**: 메인 화면 왼쪽 아래의 방향키 + `GRAB!` 터치 패드로 스마트폰 없이 태블릿 화면에서 바로 뽑을 수 있습니다. (오른쪽 위 `🎮` 버튼으로 패드 숨김/표시 가능)
-- **📱 스마트폰 QR 연동**: 화면의 QR 코드(또는 6자리 방 코드)로 스마트폰을 무선 조이스틱처럼 사용할 수 있습니다.
-- **🎁 크리스마스 선물 상자**: 기본 경품으로 추가되며, 일반 구슬과 동일하게 집게로 잡아 뽑을 수 있습니다. 기계 안쪽 3면에는 크리스마스 배경이 표시됩니다.
-- **⚙️ 관리자 설정 (오른쪽 위 `⚙️` 또는 `🛠️` 버튼)**:
-  - **문자 크기 (`70% ~ 160%`)** 실시간 조절
-  - **QR 코드 위치 (`6곳`)** 및 **QR 크기 (`70% ~ 140%`)** 조절
-  - **경품 목록 편집 및 재고 채우기 (`🔄`)**
+### Features
 
----
-
-## 1. 준비물 (한 번만 하면 됩니다)
-
-### ① Node.js 설치
-
-1. 브라우저에서 **https://nodejs.org** 에 접속합니다.
-2. 초록색 **LTS** 버튼을 눌러 내려받습니다.
-3. 내려받은 파일을 실행하고 **Next → Next → Install** 만 계속 누르면 끝입니다.
-4. 설치가 끝나면 **컴퓨터를 한 번 재부팅**해 주세요. (안 해도 되지만 확실합니다)
-
-> 이미 Node.js 가 있다면 이 단계는 건너뛰세요.
-
-### ② 압축 풀기
-
-`lucky-grab.zip` 파일의 압축을 풉니다. **바탕화면**이나 **문서** 폴더처럼
-찾기 쉬운 곳에 두면 좋습니다.
+- **🎮 On-screen tablet controls**: Use the directional pad and `GRAB!` button in the lower-left corner to play without a phone. Toggle the pad with the `🎮` button in the upper-right corner.
+- **📱 QR code phone controls**: Scan the QR code or enter the six-digit room code to use a phone as a wireless joystick.
+- **🎁 Christmas gift boxes**: Gift boxes are included as prizes and can be grabbed just like the balls. Christmas artwork appears on the machine's three interior walls.
+- **⚙️ Admin settings** (the `⚙️` or `🛠️` button in the upper-right corner):
+  - Adjust text size (`70%`–`160%`) in real time.
+  - Change the QR code position (six options) and size (`70%`–`140%`).
+  - Edit the prize list and restock prizes (`🔄`).
 
 ---
 
-## 2. 실행하기 (매번 이렇게)
+## 1. Requirements (one-time setup)
+
+### ① Install Node.js
+
+1. Visit **https://nodejs.org** in your browser.
+2. Download the **LTS** version.
+3. Run the installer and click **Next → Next → Install**.
+4. Restart your computer after installation (recommended, but not required).
+
+> If Node.js is already installed, skip this step.
+
+### ② Extract the project
+
+Extract `lucky-grab.zip` somewhere easy to find, such as your **Desktop** or **Documents** folder.
+
+---
+
+## 2. Run the game
 
 ### Windows
 
-압축을 푼 폴더 안의 **`start.bat`** 파일을 **더블클릭**합니다.
+Double-click **`start.bat`** in the extracted project folder.
 
-> 💡 검은 창이 뜨고 글자가 쭉 나오면 정상입니다. 이 창을 **끄지 마세요.**
-> 창을 끄면 게임도 꺼집니다.
+> 💡 A terminal window will open and display status messages. **Keep this window open** while you play; closing it stops the game.
 
-### Mac / Linux
+### macOS / Linux
 
-터미널을 열고 폴더로 이동한 뒤 실행합니다.
+Open a terminal, go to the project folder, and run:
 
 ```bash
 cd ~/Desktop/lucky-grab
-chmod +x start.sh     # 처음 한 번만
+chmod +x start.sh     # Run once
 ./start.sh
 ```
 
-### (선택) 명령어로 실행
+### (Optional) Run from the command line
 
 ```bash
 cd lucky-grab
-npm install     # 처음 한 번만 (금방 끝납니다)
+npm install     # Run once
 npm start
 ```
 
-실행하면 검은 창에 이렇게 주소가 나옵니다.
+The terminal will display addresses similar to:
 
 ```
-🖥️  메인(디스플레이) 화면 : http://localhost:3000
-📱 스마트폰 컨트롤러     : http://192.168.0.12:3000/controller
+🖥️  Main display:     http://localhost:3000
+📱 Phone controller:  http://192.168.0.12:3000/controller
 ```
 
-- **PC 화면**은 자동으로 열립니다. 안 열리면 브라우저 주소창에 `http://localhost:3000` 을 입력하세요.
-- 큰 TV나 모니터에 연결해 두면 더 좋습니다. 화면 오른쪽 위 **⛶** 버튼을 누르면 전체 화면이 됩니다.
+- The main display opens automatically. If it does not, visit `http://localhost:3000` in your browser.
+- For a TV or monitor, press the **⛶** button in the upper-right corner to enter full-screen mode.
 
 ---
 
-## 3. 스마트폰으로 참가하기
+## 3. Join with a phone
 
-1. 스마트폰이 **PC와 같은 와이파이**에 연결되어 있는지 확인합니다.
-2. PC 화면 오른쪽의 **QR 코드**를 스마트폰 카메라로 비춥니다.
-3. 화면에 뜬 링크를 눌러 컨트롤러 페이지를 엽니다.
-4. **방향키(▲▼◀▶)** 를 꾹 누르면 집게가 움직입니다.
-5. 원하는 위치에서 **GRAB (뽑기!)** 버튼을 누릅니다.
-6. 집게가 내려가 캡슐을 집어 올리고, 당첨 경품이 화면에 크게 표시됩니다.
+1. Connect the phone to the **same Wi-Fi network as the PC**.
+2. Point the phone's camera at the **QR code** on the PC display.
+3. Tap the link to open the controller.
+4. Press and hold the **direction buttons (▲▼◀▶)** to move the claw.
+5. Press **GRAB** when you're ready.
+6. The claw will descend and pick up a capsule. If you win, the prize is shown on the display.
 
-> 📌 한 라운드에 최대 3명이 이름을 입력하고 동시에 참여할 수 있습니다. 각 휴대폰은 독립된 집게를 조작합니다.
+> 📌 Up to three players can enter their names and play at the same time. Each phone controls its own claw.
 
-**QR이 안 될 때**: 스마트폰 브라우저 주소창에 PC 화면에 적힌 주소
-(`http://192.168.x.x:3000/controller`)를 직접 입력해도 됩니다.
+**If the QR code does not work**: Enter the address shown on the PC display directly in the phone's browser, for example `http://192.168.x.x:3000/controller`.
 
 ---
 
-## 4. 경품 바꾸기 — `prizes.json`
+## 4. Change prizes — `prizes.json`
 
-메모장(Windows) 또는 텍스트 편집기로 **`prizes.json`** 파일을 열면 경품을 바꿀 수 있습니다.
-**저장한 뒤 검은 창에서 서버를 껐다(Ctrl+C) 다시 켜면** 적용됩니다.
+Open **`prizes.json`** in a text editor to edit the prizes. Changes take effect after you stop the server with `Ctrl+C` and start it again.
 
 ```json
 {
   "title": "LUCKY GRAB",
-  "subtitle": "QR로 조작하는 럭키드로우",
+  "subtitle": "A QR-controlled lucky draw",
   "grabDurationMs": 6000,
   "prizes": [
     {
       "id": "americano",
-      "name": "스타벅스 아메리카노",
+      "name": "Starbucks Americano",
       "color": "#34d399",
       "emoji": "☕",
       "weight": 30,
@@ -123,85 +121,82 @@ npm start
 }
 ```
 
-| 항목 | 설명 |
+| Property | Description |
 | --- | --- |
-| `name` | 화면에 표시될 **경품 이름** |
-| `color` | 캡슐 색깔 (`#RRGGBB` 형식, 예: `#ff4fa8`) |
-| `emoji` | 경품 앞에 붙는 이모지 (없어도 됨) |
-| `weight` | **당첨 확률** 비율. 숫자가 클수록 잘 나옵니다. (30 : 25 : 20 …) |
-| `quantity` | **준비한 수량**. 다 떨어지면 그 경품은 더 이상 나오지 않습니다. |
+| `name` | Prize name shown on screen. |
+| `color` | Capsule color in `#RRGGBB` format (for example, `#ff4fa8`). |
+| `emoji` | Optional emoji displayed next to the prize name. |
+| `weight` | Relative chance of winning. A higher number means a higher chance (for example, `30 : 25 : 20`). |
+| `quantity` | Number of prizes available. A prize will no longer be awarded when its stock runs out. |
 
-- 경품을 **추가**하려면 `{ ... }` 한 덩어리를 복사해서 쉼표로 이어 붙이면 됩니다.
-- **꽝**을 넣고 싶다면 `"name": "아쉽지만 꽝"`, `"quantity": 999` 처럼 큰 수량으로 넣으세요.
-- `weight` 가 0 이면 뽑히지 않습니다.
+- To **add a prize**, copy a `{ ... }` object and separate it from the others with a comma.
+- To add a **no-prize outcome**, use a name such as `"Sorry, no prize"` and a large quantity such as `"quantity": 999`.
+- A `weight` of `0` means the prize will not be selected.
 
-### 남은 수량 초기화
+### Reset remaining stock
 
-뽑은 기록은 `data/prize-state.json` 에 저장되어, 서버를 껐다 켜도 남은 수량이 유지됩니다.
-**처음 상태로 되돌리려면** 서버를 끄고(Ctrl+C):
+Draw results are saved in `data/prize-state.json`, so remaining stock is preserved when the server restarts. To restore the original quantities, stop the server with `Ctrl+C` and run:
 
 ```bash
 npm run reset
 ```
 
-다시 `npm start`(또는 `start.bat`)로 실행하면 `prizes.json` 의 수량으로 새로 시작합니다.
-`data` 폴더의 `prize-state.json` 파일을 직접 지워도 똑같습니다.
-(`prizes.json` 의 `quantity` 숫자를 바꾸면 자동으로 새 수량으로 다시 시작합니다.)
+Start the server again with `npm start` (or `start.bat`) to load the quantities from `prizes.json`. You can also delete `data/prize-state.json` manually. Changing a prize's `quantity` in `prizes.json` automatically resets that prize to its new quantity.
 
 ---
 
-## 5. 이렇게도 쓸 수 있어요
+## 5. More options
 
-| 기능 | 방법 |
+| Feature | How to use it |
 | --- | --- |
-| **PC만으로 테스트** | 메인 화면에서 방향키 `← ↑ ↓ →` 이동, `스페이스바` 뽑기 |
-| **전체 화면** | 화면 오른쪽 위 **⛶** 버튼 (또는 `F11`) |
-| **소리 끄기** | 화면 오른쪽 위 **🔈** 버튼 |
-| **포트 바꾸기** | `PORT=4000 npm start` (Windows: `set PORT=4000 && npm start`) |
+| **Test on the PC** | Use the `← ↑ ↓ →` arrow keys to move and the spacebar to grab. |
+| **Full-screen mode** | Press the **⛶** button in the upper-right corner or press `F11`. |
+| **Mute sound** | Press the **🔈** button in the upper-right corner. |
+| **Change the port** | Run `PORT=4000 npm start` (Windows: `set PORT=4000 && npm start`). |
 
 ---
 
-## 6. 안 될 때 확인해 보세요
+## 6. Troubleshooting
 
-| 증상 | 해결 방법 |
+| Symptom | Solution |
 | --- | --- |
-| `start.bat` 창이 잠깐 떴다 사라짐 | Node.js 가 설치되지 않았을 수 있습니다. 1번 단계를 다시 확인하세요. |
-| `'npm'은(는) 인식되지 않습니다` | Node.js 설치 후 **재부팅**이 필요합니다. |
-| 스마트폰에서 QR 링크가 안 열림 | ① 같은 와이파이인지 확인 ② **Windows 방화벽** 창이 뜨면 **"액세스 허용"** 클릭 ③ 주소를 직접 입력 |
-| 화면에 "컨트롤러 연결 대기 중"만 보임 | 스마트폰이 컨트롤러 페이지까지 열렸는지 확인하세요. (Wi-Fi가 '게스트' 망이면 서로 연결되지 않습니다) |
-| 주소가 `localhost` 로만 나옴 | 와이파이가 꺼져 있거나 공유기와 연결이 끊긴 상태입니다. Wi-Fi를 연결하고 다시 실행하세요. |
-| 포트가 이미 사용 중이라고 나옴 | 자동으로 다음 포트(3001, 3002…)로 실행됩니다. 콘솔에 표시된 주소를 쓰세요. |
-| 두 대 이상 PC로 접속 | 한 대만 메인 화면(`/`)을 열고, 나머지는 컨트롤러(`/controller`)로 접속하세요. |
+| The `start.bat` window opens and immediately closes. | Node.js may not be installed. Review the installation steps above. |
+| `'npm' is not recognized` | Install Node.js and restart your computer. |
+| The QR link will not open on a phone. | Make sure both devices are on the same Wi-Fi, allow access if prompted by Windows Firewall, or enter the address manually. |
+| The display says "Waiting for controller connection." | Make sure the controller page is open on the phone. Guest Wi-Fi networks may prevent devices from connecting to each other. |
+| Only a `localhost` address is shown. | Check that Wi-Fi is enabled and connected, then restart the server. |
+| The port is already in use. | The server automatically tries the next port (3001, 3002, and so on). Use the address printed in the terminal. |
+| Connecting from more than one PC. | Open the main display (`/`) on one PC and connect the other devices as controllers (`/controller`). |
 
 ---
 
-## 7. 폴더 구성
+## 7. Project structure
 
 ```
 lucky-grab/
-├── start.bat          ← Windows 실행 파일 (더블클릭)
-├── start.sh           ← Mac/Linux 실행 파일
-├── server.js          ← 서버 (HTTP + WebSocket)
-├── prizes.json        ← ★ 경품 설정 파일
+├── start.bat          ← Windows launcher (double-click to run)
+├── start.sh           ← macOS/Linux launcher
+├── server.js          ← HTTP and WebSocket server
+├── prizes.json        ← Prize configuration
 ├── package.json
 ├── README.md
-├── lib/ws.js          ← 외부 패키지 없는 WebSocket 구현
-├── data/              ← 남은 수량 자동 저장 (실행하면 생김)
+├── lib/ws.js          ← Lightweight WebSocket implementation; no external package required
+├── data/              ← Remaining stock is saved here at runtime
 └── public/
-    ├── index.html     ← 메인 디스플레이 화면
-    ├── controller.html← 스마트폰 컨트롤러 화면
-    ├── css/, js/      ← 화면 디자인과 3D 렌더링
-    └── vendor/qrcode.js (MIT, QR 코드 생성)
+    ├── index.html     ← Main display
+    ├── controller.html← Phone controller
+    ├── css/, js/      ← Styling and 3D rendering
+    └── vendor/qrcode.js (MIT, QR code generation)
 ```
 
 ---
 
-## 8. 게임 규칙
+## 8. Game rules
 
-- 한 라운드에 최대 3명이 각자 이름이 표시된 집게로 동시에 플레이합니다.
-- **선물 상자만 당첨**이며 공을 집으면 꽝입니다.
-- 누군가 선물 상자를 먼저 집으면 라운드가 끝나고, 다음 라운드에 참여하려면 모두 QR 코드를 다시 스캔해야 합니다.
-- 남은 경품 수량은 화면 아래에 실시간으로 표시됩니다.
-- 선물 상자 경품이 모두 소진되면 "경품 소진" 안내가 나옵니다. (`prizes.json` 에서 수량을 늘려 주세요)
+- Up to three players can control their own claw in each round.
+- **Only gift boxes are winning prizes**; grabbing a ball is a loss.
+- The first player to grab a gift box wins the round. Everyone must scan the QR code again to join the next round.
+- Remaining prize quantities are shown at the bottom of the display in real time.
+- When all gift boxes are gone, the game displays a sold-out message. Increase the quantity in `prizes.json` to restock.
 
-즐거운 이벤트 되세요! 🎉
+Have fun! 🎉
