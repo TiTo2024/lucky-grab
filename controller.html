@@ -66,27 +66,26 @@
     </div>
   </div>
 
-  <!-- Enter a room code when opening the controller directly -->
+  <!-- Room code entry when the controller URL is opened without a QR code -->
   <div class="overlay" id="joinOverlay">
     <div class="win-card">
       <div class="win-kicker">🔑 ROOM CODE</div>
       <div class="win-prize" style="font-size:22px;margin:8px 0">Enter the room code</div>
-      <div class="win-sub">Enter the room code shown below the QR code on the main screen.</div>
+      <div class="win-sub">Enter the room code displayed below the QR on the tablet or main screen.</div>
       <input id="joinInput" class="join-input" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Example: K7M2PQ" />
       <button class="win-close" id="joinBtn" type="button">Join this room</button>
     </div>
   </div>
 
-  <!-- Verify the player before joining -->
+  <!-- Player name -->
   <div class="overlay" id="studentOverlay">
     <div class="win-card">
-      <div class="win-kicker">⭐ PLAYER POINTS</div>
-      <div class="win-prize" style="font-size:22px;margin:8px 0">Who's playing?</div>
-      <div class="win-sub">Enter your name and the last <b>4 digits</b> of a parent's phone number<br>to earn points for your prizes.</div>
-      <input id="stuName" class="join-input" maxlength="24" autocomplete="name" spellcheck="false" placeholder="Player name" />
-      <input id="stuTel" class="join-input" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Last 4 phone digits" />
+      <div class="win-kicker">PLAYER NAME</div>
+      <div class="win-prize" style="font-size:22px;margin:8px 0">Who is grabbing?</div>
+      <div class="win-sub">Enter your name to join the game.</div>
+      <input id="stuName" class="join-input" maxlength="24" autocomplete="name" spellcheck="false" placeholder="Your name" />
       <div class="win-sub" id="stuMsg" style="min-height:1.4em;margin-top:8px;color:#FFD600"></div>
-      <button class="win-close" id="stuBtn" type="button">Verify and Start</button>
+      <button class="win-close" id="stuBtn" type="button">Confirm and Start</button>
     </div>
   </div>
 
@@ -95,12 +94,12 @@
     <div class="blocker-inner">
       <div class="spin"></div>
       <div class="blocker-text">Connecting to the server...</div>
-      <div class="blocker-sub">Make sure the main screen is running</div>
+      <div class="blocker-sub">Please make sure the main screen is running</div>
     </div>
   </div>
 </div>
 
 <script src="js/lucky-points.js?v=202612061557"></script>
-<script src="js/controller.js?v=202612061557"></script>
+<script src="js/controller.js?v=vercel-polling-1"></script>
 </body>
 </html>

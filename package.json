@@ -2,22 +2,30 @@
   "name": "lucky-grab",
   "version": "1.0.0",
   "private": true,
-  "description": "A QR-controlled claw machine game — no dependencies required",
-  "main": "server.js",
+  "description": "A QR-controlled claw machine game powered by Vercel and Neon",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "reset": "node -e \"require('fs').rmSync('data/prize-state.json',{force:true});console.log('Prize stock reset to the quantities in prizes.json.')\""
+    "start": "vercel dev",
+    "dev": "vercel dev",
+    "db:setup": "node scripts/setup-db.js",
+    "test:integration": "node test/integration.js"
   },
   "engines": {
-    "node": ">=16"
+    "node": "24.x"
   },
   "keywords": [
     "lucky-draw",
     "claw-machine",
-    "websocket",
+    "serverless",
+    "postgresql",
     "qr",
     "canvas"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "vercel": "^68.6.0"
+  }
 }

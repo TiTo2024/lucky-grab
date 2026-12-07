@@ -170,11 +170,11 @@
   <header>
     <div>
       <h1>LUCKY GRAB <span>Admin</span></h1>
-      <p>Manage room codes, display settings, prizes, and stock from your tablet or browser.</p>
+      <p>Manage the room code, text size, QR position, prizes, and stock.</p>
     </div>
     <nav class="links">
-      <a href="index.html" target="_blank" rel="noopener">Open Game Display ↗</a>
-      <a href="controller.html" target="_blank" rel="noopener">Open Phone Controller ↗</a>
+      <a href="index.html" target="_blank" rel="noopener">Open Display ↗</a>
+      <a href="controller.html" target="_blank" rel="noopener">Phone Controller ↗</a>
     </nav>
   </header>
 
@@ -184,19 +184,19 @@
       <div class="qr-row">
         <div class="qr-box" id="qrBox"></div>
         <div class="qr-meta">
-          <p>Room code <span class="room-badge" id="roomText">──────</span></p>
+          <p>Room Code <span class="room-badge" id="roomText">──────</span></p>
           <p id="ctrlUrlText" style="font-family:monospace;color:var(--cyan);font-size:13px;word-break:break-all"></p>
-          <p style="font-size:12.5px;color:var(--muted)">Open the game display on a tablet. Players can scan the QR code with their phones or use the tablet's touch controls.</p>
+          <p style="font-size:12.5px;color:var(--muted)">Players can scan the QR code with their phone or use the tablet touch pad to control the claw.</p>
           <div class="btn-row">
             <button class="btn primary" id="newRoomBtn" type="button">🔑 Create New Room</button>
-            <button class="btn" id="openDisplayBtn" type="button">Open Game in This Room ↗</button>
+            <button class="btn" id="openDisplayBtn" type="button">Open Display for This Room ↗</button>
           </div>
         </div>
       </div>
     </section>
 
     <section class="panel">
-      <h2>Display Settings (Text Size · QR Position)</h2>
+      <h2>Display Settings</h2>
       <div class="grid">
         <label>Text Size (<span id="fontScaleVal">100</span>%)
           <input type="range" id="fontScaleInp" min="10" max="200" step="5" value="100" />
@@ -240,9 +240,9 @@
             <th>Emoji</th>
             <th>Color</th>
             <th>Prize Name</th>
-            <th>Weight</th>
-            <th>Quantity</th>
-            <th>Remove</th>
+            <th>Probability</th>
+            <th>Total Quantity</th>
+            <th>Delete</th>
           </tr>
         </thead>
         <tbody id="prizeTbody"></tbody>
@@ -330,13 +330,50 @@
       }
     }
 
-    function publishRelay(obj) {
-      if (!room) return;
-      fetch('https://ntfy.sh/luckygrab-' + room.toLowerCase(), {
+    function api(path, options) {
+      return fetch(path, Object.assign({
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store'
+      }, options || {})).then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok) throw new Error(data.error || 'The request failed.');
+          return data;
+        });
+      });
+    }
+
+    function getAdminToken() {
+      var token = '';
+      try { token = sessionStorage.getItem('luckygrab:adminToken') || ''; } catch (_) {}
+      if (!token) {
+        token = window.prompt('Enter the admin token configured in Vercel:');
+        if (!token) return '';
+        try { sessionStorage.setItem('luckygrab:adminToken', token); } catch (_) {}
+      }
+      return token;
+    }
+
+    function savePrizesToDatabase() {
+      var token = getAdminToken();
+      if (!token) return Promise.reject(new Error('Admin token is required.'));
+      return api('/api/admin', {
         method: 'POST',
-        body: JSON.stringify(obj),
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' }
-      }).catch(function () {});
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token
+        },
+        body: JSON.stringify({ action: 'save-prizes', prizes: prizes })
+      }).catch(function (error) {
+        try { sessionStorage.removeItem('luckygrab:adminToken'); } catch (_) {}
+        throw error;
+      });
+    }
+
+    function saveSettingsToDatabase(settings) {
+      return api('/api/command', {
+        method: 'POST',
+        body: JSON.stringify({ type: 'settings', room: room, settings: settings })
+      });
     }
 
     function loadUi() {
@@ -363,8 +400,11 @@
         qrVisible: $('qrVisChk').checked
       };
       try { localStorage.setItem('luckygrab:uiSettings', JSON.stringify(u)); } catch (_) {}
-      publishRelay({ k: 'settings', v: u });
-      toast('Display settings saved!');
+      saveSettingsToDatabase(u).then(function () {
+        toast('Display settings saved!');
+      }).catch(function (error) {
+        toast(error.message || 'Could not save display settings.');
+      });
     });
 
     $('newRoomBtn').addEventListener('click', function () {
@@ -386,13 +426,33 @@
       tb.innerHTML = '';
       prizes.forEach(function (p, idx) {
         var tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td><input type="text" data-k="emoji" data-i="' + idx + '" value="' + (p.emoji || '🎁') + '" style="width:54px;text-align:center" /></td>' +
-          '<td><input type="color" data-k="color" data-i="' + idx + '" value="' + (p.color || '#34d399') + '" /></td>' +
-          '<td><input type="text" data-k="name" data-i="' + idx + '" value="' + (p.name || '') + '" style="width:100%;min-width:140px" /></td>' +
-          '<td><input type="number" data-k="weight" data-i="' + idx + '" value="' + (p.weight || 10) + '" min="1" max="100" style="width:74px" /></td>' +
-          '<td><input type="number" data-k="quantity" data-i="' + idx + '" value="' + (p.quantity || 5) + '" min="1" max="999" style="width:74px" /></td>' +
-          '<td><button class="btn" data-del="' + idx + '" type="button">✕</button></td>';
+        [
+          { key: 'emoji', type: 'text', value: p.emoji || '🎁', style: 'width:54px;text-align:center' },
+          { key: 'color', type: 'color', value: p.color || '#34d399' },
+          { key: 'name', type: 'text', value: p.name || '', style: 'width:100%;min-width:140px' },
+          { key: 'weight', type: 'number', value: p.weight || 10, min: 1, max: 100, style: 'width:74px' },
+          { key: 'quantity', type: 'number', value: p.quantity || 5, min: 1, max: 999, style: 'width:74px' }
+        ].forEach(function (field) {
+          var cell = document.createElement('td');
+          var input = document.createElement('input');
+          input.type = field.type;
+          input.dataset.k = field.key;
+          input.dataset.i = idx;
+          input.value = field.value;
+          if (field.min !== undefined) input.min = field.min;
+          if (field.max !== undefined) input.max = field.max;
+          if (field.style) input.style.cssText = field.style;
+          cell.appendChild(input);
+          tr.appendChild(cell);
+        });
+        var deleteCell = document.createElement('td');
+        var deleteButton = document.createElement('button');
+        deleteButton.className = 'btn';
+        deleteButton.dataset.del = idx;
+        deleteButton.type = 'button';
+        deleteButton.textContent = '✕';
+        deleteCell.appendChild(deleteButton);
+        tr.appendChild(deleteCell);
         tb.appendChild(tr);
       });
     }
@@ -426,56 +486,43 @@
     $('savePrizesBtn').addEventListener('click', function () {
       ensureGiftBoxCapacity();
       renderPrizesTable();
-      try {
-        localStorage.setItem('luckygrab:prizes', JSON.stringify(prizes));
-        localStorage.removeItem('luckygrab:stock');
-      } catch (_) {}
-      publishRelay({ k: 'prizes', list: prizes });
-      toast('🎁 Prize list saved and stock replenished!');
+      savePrizesToDatabase().then(function () {
+        toast('🎁 Prizes saved and stock restocked!');
+      }).catch(function (error) {
+        toast(error.message || 'Could not save prizes.');
+      });
     });
 
     $('resetDefaultPrizesBtn').addEventListener('click', function () {
-      if (!confirm('Restore the seven default prizes?')) return;
+      if (!confirm('Restore the 7 default prizes?')) return;
       prizes = DEFAULT_PRIZES.map(function (p) { return Object.assign({}, p); });
-      try {
-        localStorage.removeItem('luckygrab:prizes');
-        localStorage.removeItem('luckygrab:stock');
-      } catch (_) {}
       renderPrizesTable();
-      publishRelay({ k: 'prizes', list: prizes });
-      toast('Default prizes restored!');
+      savePrizesToDatabase().then(function () {
+        toast('Default prizes restored!');
+      }).catch(function (error) {
+        toast(error.message || 'Could not restore prizes.');
+      });
     });
 
-    function translateLegacyPrizeNames(list) {
-      var translations = {
-        '스타벅스 아메리카노': 'Starbucks Americano',
-        'CU 모바일 상품권 3천원': '$3 Mobile Gift Card',
-        '배스킨라빈스 싱글레귤러': 'Single Regular Ice Cream',
-        '치킨 기프티콘': 'Chicken Gift Card',
-        '문화상품권 1만원': '$10 Gift Card',
-        '에어팟 프로': 'AirPods Pro',
-        '크리스마스 선물 상자': 'Christmas Gift Box'
-      };
-      return list.map(function (prize) {
-        return translations[prize.name] ? Object.assign({}, prize, { name: translations[prize.name] }) : prize;
-      });
-    }
-
     function loadPrizes() {
-      try {
-        var saved = JSON.parse(localStorage.getItem('luckygrab:prizes') || 'null');
-        if (Array.isArray(saved) && saved.length) {
-          prizes = translateLegacyPrizeNames(saved);
-          renderPrizesTable();
-          return;
-        }
-      } catch (_) {}
-      fetch('prizes.json').then(function (r) { return r.json(); }).then(function (raw) {
-        prizes = (raw && Array.isArray(raw.prizes) && raw.prizes.length) ? raw.prizes : DEFAULT_PRIZES.slice();
+      api('/api/admin').then(function (data) {
+        prizes = Array.isArray(data.prizes) ? data.prizes.map(function (prize) {
+          return {
+            id: prize.id,
+            name: prize.name,
+            color: prize.color,
+            emoji: prize.emoji,
+            kind: prize.kind,
+            weight: Number(prize.weight),
+            quantity: Number(prize.quantity),
+            stock: Number(prize.stock)
+          };
+        }) : [];
         renderPrizesTable();
-      }).catch(function () {
-        prizes = DEFAULT_PRIZES.slice();
+      }).catch(function (error) {
+        prizes = [];
         renderPrizesTable();
+        toast(error.message || 'Could not load prizes from Neon.');
       });
     }
 

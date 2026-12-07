@@ -1,35 +1,40 @@
 @echo off
 chcp 65001 >nul
-title LUCKY GRAB - QR 럭키드로우
+title LUCKY GRAB - Local Vercel Development
 cd /d "%~dp0"
 
 echo.
 echo   ============================================
-echo      LUCKY GRAB  ^|  QR 럭키드로우 서버 시작
+echo      LUCKY GRAB  ^|  Start local Vercel app
 echo   ============================================
 echo.
 
 where node >nul 2>nul
 if errorlevel 1 (
-  echo   [X] Node.js 가 설치되어 있지 않습니다.
+  echo   [X] Node.js is not installed.
   echo.
-  echo   1^) https://nodejs.org 접속
-  echo   2^) "LTS" 버전 다운로드 후 설치 ^(모두 다음 버튼^)
-  echo   3^) 이 창을 닫고 start.bat 을 다시 실행해 주세요.
+  echo   1^) Visit https://nodejs.org
+  echo   2^) Download and install Node.js 24.x.
+  echo   3^) Reopen this window and run start.bat again.
   echo.
   pause
   exit /b 1
 )
 
 if not exist node_modules (
-  echo   [1/2] 준비 중...
-  call npm install --no-audit --no-fund >nul 2>nul
+  echo   Installing dependencies...
+  call npm install --no-audit --no-fund
+  if errorlevel 1 (
+    echo   [X] Dependency installation failed.
+    pause
+    exit /b 1
+  )
 )
 
-echo   [2/2] 서버를 시작합니다.  ^(끄려면 Ctrl + C^)
+echo   Starting Vercel local development.  ^(Press Ctrl + C to stop^)
 echo.
-call npm start
+call npm run dev
 
 echo.
-echo   서버가 종료되었습니다.
+echo   The local app has stopped.
 pause

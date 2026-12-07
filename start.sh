@@ -1,27 +1,29 @@
 #!/usr/bin/env bash
-# LUCKY GRAB — QR 럭키드로우 서버 실행 (Mac / Linux)
+# Start the local Vercel development environment.
 set -e
 cd "$(dirname "$0")"
 
 echo ""
 echo "  ============================================"
-echo "     LUCKY GRAB  |  QR 럭키드로우 서버 시작"
+echo "     LUCKY GRAB  |  Local Vercel development"
 echo "  ============================================"
 echo ""
 
 if ! command -v node >/dev/null 2>&1; then
-  echo "  [X] Node.js 가 설치되어 있지 않습니다."
+  echo "  [X] Node.js is not installed."
   echo ""
-  echo "  1) https://nodejs.org 접속"
-  echo "  2) LTS 버전 다운로드 후 설치"
-  echo "  3) 터미널을 다시 열고 ./start.sh 를 실행해 주세요."
+  echo "  1) Visit https://nodejs.org"
+  echo "  2) Install Node.js 24.x"
+  echo "  3) Reopen the terminal and run ./start.sh"
   echo ""
   exit 1
 fi
 
-echo "  [1/2] 준비 중..."
-npm install --no-audit --no-fund >/dev/null 2>&1 || true
+if [ ! -d node_modules ]; then
+  echo "  Installing dependencies..."
+  npm install --no-audit --no-fund
+fi
 
-echo "  [2/2] 서버를 시작합니다. (끄려면 Ctrl + C)"
+echo "  Starting Vercel local development. (Press Ctrl + C to stop)"
 echo ""
-exec npm start
+exec npm run dev

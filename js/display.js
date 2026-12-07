@@ -7,7 +7,6 @@
 
   /* ---------------------------------------------------------------- utils */
   const TAU = Math.PI * 2;
-  const MIN_GIFT_STOCK = 5;
   const MAX_GIFT_STOCK = 6;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -54,16 +53,6 @@
   const elKbHint = $('kbHint');
 
   /* ---------------------------------------------------------------- state */
-  const DEFAULT_PRIZES = [
-    { id: 'americano', name: 'Starbucks Americano', color: '#34d399', emoji: '☕', weight: 30, quantity: 8, remaining: 8 },
-    { id: 'cu3000', name: '$3 Mobile Gift Card', color: '#a78bfa', emoji: '🎟️', weight: 25, quantity: 5, remaining: 5 },
-    { id: 'baskin', name: 'Single Regular Ice Cream', color: '#f472b6', emoji: '🍦', weight: 20, quantity: 4, remaining: 4 },
-    { id: 'chicken', name: 'Chicken Gift Card', color: '#f59e0b', emoji: '🍗', weight: 15, quantity: 2, remaining: 2 },
-    { id: 'giftcard', name: '$10 Gift Card', color: '#fbbf24', emoji: '💳', weight: 7, quantity: 2, remaining: 2 },
-    { id: 'airpods', name: 'AirPods Pro', color: '#38bdf8', emoji: '🎧', weight: 3, quantity: 1, remaining: 1 },
-    { id: 'christmas-gift', name: 'Christmas Gift Box', color: '#dc2626', emoji: '🎁', kind: 'gift-box', weight: 10, quantity: 5, remaining: 5 }
-  ];
-
   const DEFAULT_UI_SETTINGS = {
     fontScale: 100,
     titlePosition: 'top-center',
@@ -88,8 +77,6 @@
 
   const S = {
     connected: false,
-    standalone: false,
-    relayConnected: false,
     room: '',
     controllerCount: 0,
     phase: 'idle',
@@ -290,19 +277,19 @@
   /* ------------------------------------------------- 월별 분위기 템플릿 */
   // bok: 배경 네온빛 3가지, bulbs: 간판 전구 색, sub: 간판 아랫줄, deco: 간판 양옆 장식, fall: 내리는 것
   const THEMES = {
-    brand: { name: 'Default (Lucky Grab)', bok: ['225,0,152', '0,163,255', '255,214,0'], bulbs: ['#fff3c4'], sub: 'Scan the QR code to play!', deco: [], fall: 'none' },
-    m01: { name: 'January · New Year', bok: ['255,120,60', '255,214,0', '225,0,152'], bulbs: ['#ffb347', '#ffe066', '#ff6b6b'], sub: 'Happy New Year! 🧧', deco: ['🌅', '🧧'], fall: ['✨', '🧧'] },
-    m02: { name: 'February · Back to School', bok: ['120,200,255', '255,214,0', '255,150,200'], bulbs: ['#9bd7ff', '#fff3a3'], sub: 'Have a great new school year!', deco: ['🎒', '✏️'], fall: 'snow' },
-    m03: { name: 'March · Spring Sprouts', bok: ['120,230,120', '255,230,120', '0,163,255'], bulbs: ['#b6f5a1', '#fff3a3'], sub: 'Grow bright like a new sprout!', deco: ['🌱', '🦋'], fall: ['🌱', '🦋', '🌼'] },
-    m04: { name: 'April · Cherry Blossoms', bok: ['255,150,200', '255,200,230', '225,0,152'], bulbs: ['#ffc0dd', '#ffffff'], sub: 'Lucky Grab in the cherry blossoms', deco: ['🌸', '🌸'], fall: ['🌸', '🌸', '🌷'] },
-    m05: { name: 'May · Children’s Day', bok: ['0,163,255', '255,214,0', '225,0,152'], bulbs: ['#ff6bb4', '#ffe066', '#5cc8ff', '#7be07b'], sub: 'Happy Children’s Day! 🎈', deco: ['🎈', '🎁'], fall: ['🎈', '🎉', '🎊'] },
-    m06: { name: 'June · Early Summer', bok: ['120,230,160', '255,240,120', '0,200,255'], bulbs: ['#c6ff8a', '#fff59a'], sub: 'Enjoy the fresh early summer!', deco: ['🍋', '🌿'], fall: ['🍃', '🍋'] },
-    m07: { name: 'July · Ocean', bok: ['0,180,255', '0,230,230', '255,214,0'], bulbs: ['#7fe3ff', '#ffffff'], sub: 'Make a splash this summer!', deco: ['🐚', '🦀'], fall: 'bubble' },
-    m08: { name: 'August · Starlit Summer', bok: ['80,90,255', '200,120,255', '255,214,0'], bulbs: ['#c9b6ff', '#fff3a3'], sub: 'Make a wish on a shining star!', deco: ['🌠', '⭐'], fall: ['⭐', '✨', '🌠'] },
-    m09: { name: 'September · Harvest', bok: ['255,200,80', '255,140,60', '225,0,152'], bulbs: ['#ffd36b', '#ff9a5a'], sub: 'Wishing you a bountiful harvest!', deco: ['🌕', '🏮'], fall: ['🍂', '🌾'] },
-    m10: { name: 'October · Halloween', bok: ['255,130,0', '150,60,255', '120,255,90'], bulbs: ['#ff9a2e', '#b77bff', '#9dff6b'], sub: 'Trick or treat! 🎃', deco: ['🎃', '👻'], fall: ['🦇', '🍬', '🎃'] },
-    m11: { name: 'November · Autumn Leaves', bok: ['255,120,40', '220,60,40', '255,200,60'], bulbs: ['#ffb25a', '#ff7a4a'], sub: 'Enjoy the colorful autumn leaves!', deco: ['🍁', '🍂'], fall: ['🍁', '🍂', '🍁'] },
-    m12: { name: 'December · Christmas', bok: ['230,30,60', '40,200,90', '255,214,0'], bulbs: ['#ff4d5e', '#4ee38a', '#ffd84d', '#ffffff'], sub: 'Merry Christmas! 🎄', deco: ['🎄', '🎅'], fall: 'snow' }
+    brand: { name: 'Default', bok: ['225,0,152', '0,163,255', '255,214,0'], bulbs: ['#fff3c4'], sub: 'Scan QR and grab a prize!', deco: [], fall: 'none' },
+    m01: { name: 'January New Year', bok: ['255,120,60', '255,214,0', '225,0,152'], bulbs: ['#ffb347', '#ffe066', '#ff6b6b'], sub: 'Happy New Year! 🧧', deco: ['🌅', '🧧'], fall: ['✨', '🧧'] },
+    m02: { name: 'February School Start', bok: ['120,200,255', '255,214,0', '255,150,200'], bulbs: ['#9bd7ff', '#fff3a3'], sub: 'A new school year awaits!', deco: ['🎒', '✏️'], fall: 'snow' },
+    m03: { name: 'March Spring', bok: ['120,230,120', '255,230,120', '0,163,255'], bulbs: ['#b6f5a1', '#fff3a3'], sub: 'Spring is in the air!', deco: ['🌱', '🦋'], fall: ['🌱', '🦋', '🌼'] },
+    m04: { name: 'April Cherry Blossoms', bok: ['255,150,200', '255,200,230', '225,0,152'], bulbs: ['#ffc0dd', '#ffffff'], sub: 'Cherry Blossom Lucky Grab', deco: ['🌸', '🌸'], fall: ['🌸', '🌸', '🌷'] },
+    m05: { name: 'May Children’s Day', bok: ['0,163,255', '255,214,0', '225,0,152'], bulbs: ['#ff6bb4', '#ffe066', '#5cc8ff', '#7be07b'], sub: 'Happy Children’s Day! 🎈', deco: ['🎈', '🎁'], fall: ['🎈', '🎉', '🎊'] },
+    m06: { name: 'June Early Summer', bok: ['120,230,160', '255,240,120', '0,200,255'], bulbs: ['#c6ff8a', '#fff59a'], sub: 'Fresh Early Summer!', deco: ['🍋', '🌿'], fall: ['🍃', '🍋'] },
+    m07: { name: 'July Ocean', bok: ['0,180,255', '0,230,230', '255,214,0'], bulbs: ['#7fe3ff', '#ffffff'], sub: 'Splash into the cool ocean!', deco: ['🐚', '🦀'], fall: 'bubble' },
+    m08: { name: 'August Summer Night', bok: ['80,90,255', '200,120,255', '255,214,0'], bulbs: ['#c9b6ff', '#fff3a3'], sub: 'Wishing upon the stars!', deco: ['🌠', '⭐'], fall: ['⭐', '✨', '🌠'] },
+    m09: { name: 'September Harvest Festival', bok: ['255,200,80', '255,140,60', '225,0,152'], bulbs: ['#ffd36b', '#ff9a5a'], sub: 'Have a wonderful harvest festival!', deco: ['🌕', '🏮'], fall: ['🍂', '🌾'] },
+    m10: { name: 'October Halloween', bok: ['255,130,0', '150,60,255', '120,255,90'], bulbs: ['#ff9a2e', '#b77bff', '#9dff6b'], sub: 'Trick or Treat! 🎃', deco: ['🎃', '👻'], fall: ['🦇', '🍬', '🎃'] },
+    m11: { name: 'November Autumn Leaves', bok: ['255,120,40', '220,60,40', '255,200,60'], bulbs: ['#ffb25a', '#ff7a4a'], sub: 'Enjoy the colorful autumn!', deco: ['🍁', '🍂'], fall: ['🍁', '🍂', '🍁'] },
+    m12: { name: 'December Christmas', bok: ['230,30,60', '40,200,90', '255,214,0'], bulbs: ['#ff4d5e', '#4ee38a', '#ffd84d', '#ffffff'], sub: 'Merry Christmas! 🎄', deco: ['🎄', '🎅'], fall: 'snow' }
   };
   function curTheme() {
     let id = (S.uiSettings && S.uiSettings.theme) || 'auto';
@@ -525,7 +512,6 @@
     spriteCache.set(key, c);
     return c;
   }
-
   // 불투명 젖빛 유리구슬(frosted glass) — 속은 안 비치고, 빛이 안에서 퍼져 은은하게 빛남
   // 금·은 크리스마스 장식볼 (콘크리트 템플릿) — 무광 흰·금, 줄무늬, 방울 뭉치
   const ORN = ['#dfe4e8', '#d7c27d', '#e9ecef', '#cdb46a'];
@@ -582,6 +568,7 @@
     return c;
   }
 
+  // variant: 구슬마다 다른 회전 모양 (0~23) — 같은 색이라도 글자 방향·위치가 섞여 보이게
   function capsuleSprite(color, variant, kind) {
     if (kind === 'gift-box') return giftBoxSprite();
     if ((((S.uiSettings || {}).skin) === 'concrete')) {
@@ -628,6 +615,8 @@
     g.fillStyle = caus;
     g.fillRect(0, 0, SZ, SZ);
 
+    // 3) '똑' 글자 — 구슬이 굴러 돌아간 것처럼 방향·위치를 구슬마다 다르게
+    //    (가장자리 쪽으로 갈수록 둥근 면을 따라 눌려 보이고 흐려짐)
     // 4) 젖빛 표면의 고운 알갱이 (frosted 질감)
     for (let i = 0; i < 900; i++) {
       const a = Math.random() * TAU, rr = Math.sqrt(Math.random()) * R;
@@ -697,7 +686,7 @@
     if (!gifts.length || !capsules.length) return;
 
     const stock = gifts.reduce((total, p) => total + (p.remaining || 0), 0);
-    const target = Math.min(capsules.length, clamp(stock, MIN_GIFT_STOCK, MAX_GIFT_STOCK));
+    const target = Math.min(capsules.length, Math.max(0, Math.min(stock, MAX_GIFT_STOCK)));
     const giftAssignments = [];
     for (const prize of gifts) {
       for (let count = 0; count < Math.floor(prize.remaining || 0) && giftAssignments.length < target; count++) {
@@ -913,9 +902,7 @@
     applyCrane(hook.crane);
     input.x = hook.input.x; input.z = hook.input.z;
     anim = hook.anim;
-    if (hook.id !== 'local' && hook.id !== 'standalone') {
-      kb.x = 0; kb.z = 0; tp.x = 0; tp.z = 0;
-    }
+    kb.x = 0; kb.z = 0; tp.x = 0; tp.z = 0;
     try {
       callback();
     } finally {
@@ -938,7 +925,6 @@
       getHookState(player.id, player.label);
     }
     for (const [id, hook] of hookStates) {
-      if (id === 'local' || id === 'standalone') continue;
       if (active.has(id)) continue;
       if (S.phase !== 'result' && hook.anim && hook.anim.grabbed && !capsules.includes(hook.anim.grabbed)) {
         capsules.push(hook.anim.grabbed);
@@ -2492,7 +2478,7 @@
     ctx.font = `700 ${Math.max(7, panelH * 0.12)}px ${FONT}`;
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     const th = curTheme();
-    ctx.fillText(th.sub || 'Scan the QR code to play!', tx + 2, cy + fontSize * 0.55);
+    ctx.fillText(th.sub || 'Scan the QR code and grab a prize!', tx + 2, cy + fontSize * 0.55);
     // 간판 양옆 계절 장식 (통통 흔들림)
     if (th.deco && th.deco.length) {
       ctx.font = `${Math.round(panelH * 0.55)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
@@ -2610,42 +2596,79 @@
 
   /* ------------------------------------------------------------------ net */
   const net = {
-    ws: null,
-    retryTimer: null,
+    cursor: null,
+    pollTimer: null,
+    busy: false,
     send(obj) {
-      if (this.ws && this.ws.readyState === 1) {
-        this.ws.send(JSON.stringify(obj));
-        return true;
-      }
-      return false;
+      if (!S.connected || !S.room) return false;
+      const headers = { 'Content-Type': 'application/json' };
+      if (obj.adminToken) headers.Authorization = 'Bearer ' + obj.adminToken;
+      const body = Object.assign({ room: S.room }, obj);
+      delete body.adminToken;
+      fetch('/api/command', {
+        method: 'POST',
+        headers,
+        cache: 'no-store',
+        body: JSON.stringify(body)
+      }).then(async (response) => {
+        let result = {};
+        try { result = await response.json(); } catch (_) {}
+        if (!response.ok) throw new Error(result.error || 'The command failed.');
+      }).catch((error) => flashNotice(error.message));
+      return true;
     },
-    connect() {
-      clearTimeout(this.retryTimer);
-      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-      let ws;
+    async readState() {
+      const query = new URLSearchParams({ room: S.room, role: 'display' });
+      if (this.cursor !== null) query.set('after', this.cursor);
+      const response = await fetch('/api/state?' + query.toString(), { cache: 'no-store' });
+      const state = await response.json();
+      if (!response.ok) throw new Error(state.error || 'Could not load the game state.');
+      return state;
+    },
+    async connect() {
+      clearTimeout(this.pollTimer);
+      S.room = ensureRoomCode();
+      this.cursor = null;
+      S.connected = false;
+      updateUI();
       try {
-        ws = new WebSocket(proto + '//' + location.host + '/ws');
-      } catch (e) {
-        this.retryTimer = setTimeout(() => this.connect(), 2000);
-        return;
-      }
-      this.ws = ws;
-      ws.onopen = () => {
+        const state = await this.readState();
         S.connected = true;
-        this.send({ type: 'hello', role: 'display' });
-        updateUI();
-      };
-      ws.onmessage = (ev) => {
-        let msg;
-        try { msg = JSON.parse(ev.data); } catch (e) { return; }
-        handleMessage(msg);
-      };
-      ws.onclose = () => {
+        handleMessage({ type: 'hello', config: state.config });
+        handleMessage(state);
+        for (const event of state.events || []) handleMessage(event);
+        this.cursor = state.cursor;
+        this.poll();
+      } catch (error) {
         S.connected = false;
         updateUI();
-        this.retryTimer = setTimeout(() => this.connect(), 1400);
-      };
-      ws.onerror = () => { try { ws.close(); } catch (e) { /* noop */ } };
+        flashNotice(error.message || 'Could not connect to the game API.');
+        this.pollTimer = setTimeout(() => this.connect(), 2500);
+      }
+    },
+    async poll() {
+      if (this.busy || !S.connected) return;
+      this.busy = true;
+      try {
+        const state = await this.readState();
+        S.connected = true;
+        handleMessage(state);
+        for (const event of state.events || []) handleMessage(event);
+        if (state.cursor != null) this.cursor = state.cursor;
+      } catch (error) {
+        S.connected = false;
+        updateUI();
+        flashNotice(error.message || 'Connection to the game API was lost.');
+      } finally {
+        this.busy = false;
+        this.pollTimer = setTimeout(() => {
+          if (S.connected) this.poll();
+          else this.connect();
+        }, S.controllerCount > 0 || S.phase === 'grabbing' ? 350 : 2200);
+      }
+    },
+    switchRoom() {
+      this.connect();
     }
   };
 
@@ -2669,12 +2692,18 @@
         break;
       case 'state':
         S.phase = msg.phase;
-        S.controllerCount = msg.controllerCount;
+        S.controllerCount = Number(msg.controllerCount) || 0;
         S.activeLabel = msg.activeLabel;
         S.queueLength = msg.queueLength;
         S.players = msg.players || [];
         syncHookStates(S.players);
+        for (const player of S.players) {
+          const hook = getHookState(player.id, player.label);
+          hook.input.x = clamp(Number(player.input && player.input.x) || 0, -1, 1);
+          hook.input.z = clamp(Number(player.input && player.input.z) || 0, -1, 1);
+        }
         if (msg.prizes) { S.prizes = msg.prizes; renderPrizes(); }
+        if (msg.settings) applyUiSettings(msg.settings, false);
         updateUI();
         break;
       case 'prizes':
@@ -2774,23 +2803,23 @@
 
   /* ------------------------------------------------------------------- UI */
   function updateUI() {
-    const online = S.connected || S.standalone;
+    const online = S.connected;
     const cls = ['status'];
     let text = '';
 
     if (!online) {
       text = 'Reconnecting to server...';
     } else if (S.phase === 'result' && S.lastPrize) {
-      text = '🎉 ' + S.lastPrize.name + ' won!';
+      text = '🎉 Won ' + S.lastPrize.name + '!';
       cls.push('win');
     } else if (S.phase === 'grabbing') {
       text = (S.activeLabel || 'Player') + ' is grabbing...';
       cls.push('busy');
     } else if (S.controllerCount === 0) {
-      text = S.standalone ? 'Use the touch controls or scan the QR code' : 'Waiting for players...';
+      text = 'Touch pad · waiting for controller';
       cls.push('online');
     } else {
-      text = (S.activeLabel || 'Player') + ' is playing';
+      text = (S.activeLabel || 'Player') + ' is controlling';
       cls.push('online');
     }
 
@@ -2895,165 +2924,11 @@
       net.send({ type: 'grab', label: label || 'Tablet Touch' });
       return;
     }
-    startStandaloneGrab(label || 'Tablet Touch');
-  }
-
-  /* ---------------------------------------------- 웹(정적 호스팅) 및 터치 모드 */
-  function saveStandaloneStock() {
-    try {
-      const stock = {};
-      for (const p of S.prizes) stock[p.id] = p.remaining;
-      localStorage.setItem('luckygrab:stock', JSON.stringify(stock));
-    } catch (e) { /* noop */ }
-  }
-
-  function translateLegacyPrizeNames(list) {
-    const translations = {
-      '스타벅스 아메리카노': 'Starbucks Americano',
-      'CU 모바일 상품권 3천원': '$3 Mobile Gift Card',
-      '배스킨라빈스 싱글레귤러': 'Single Regular Ice Cream',
-      '치킨 기프티콘': 'Chicken Gift Card',
-      '문화상품권 1만원': '$10 Gift Card',
-      '에어팟 프로': 'AirPods Pro',
-      '크리스마스 선물 상자': 'Christmas Gift Box'
-    };
-    return list.map((prize) => {
-      const name = translations[prize.name];
-      return name ? Object.assign({}, prize, { name }) : prize;
-    });
-  }
-
-  function ensureMinimumGiftStock(prizes) {
-    let gifts = prizes.filter((p) => p.kind === 'gift-box');
-    if (!gifts.length) {
-      let id = 'default-gift-box', suffix = 1;
-      while (prizes.some((p) => p.id === id)) id = 'default-gift-box-' + suffix++;
-      const gift = {
-        id,
-        name: 'Christmas Gift Box',
-        color: '#dc2626',
-        emoji: '🎁',
-        kind: 'gift-box',
-        weight: 10,
-        quantity: MIN_GIFT_STOCK,
-        remaining: MIN_GIFT_STOCK
-      };
-      prizes.push(gift);
-      gifts = [gift];
-    }
-
-    const capacity = gifts.reduce((total, p) => total + p.quantity, 0);
-    if (capacity < MIN_GIFT_STOCK) gifts[0].quantity += MIN_GIFT_STOCK - capacity;
-    else if (capacity > MAX_GIFT_STOCK) {
-      let excess = capacity - MAX_GIFT_STOCK;
-      for (const p of gifts.slice().reverse()) {
-        const reduction = Math.min(excess, p.quantity);
-        p.quantity -= reduction;
-        p.remaining = Math.min(p.remaining, p.quantity);
-        excess -= reduction;
-        if (!excess) break;
-      }
-    }
-
-    let stock = gifts.reduce((total, p) => total + p.remaining, 0);
-    if (stock > MAX_GIFT_STOCK) {
-      let excess = stock - MAX_GIFT_STOCK;
-      for (const p of gifts.slice().reverse()) {
-        const reduction = Math.min(excess, p.remaining);
-        p.remaining -= reduction;
-        excess -= reduction;
-        if (!excess) break;
-      }
-      stock = MAX_GIFT_STOCK;
-    }
-    for (const p of gifts) {
-      if (stock >= MIN_GIFT_STOCK) break;
-      const refill = Math.min(MIN_GIFT_STOCK - stock, p.quantity - p.remaining);
-      if (refill > 0) {
-        p.remaining += refill;
-        stock += refill;
-      }
-    }
-  }
-
-  function loadStandalonePrizes(list) {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem('luckygrab:stock') || '{}') || {}; } catch (e) { saved = {}; }
-    const prizes = translateLegacyPrizeNames(list).map((p) => {
-      const qty = Math.max(0, Number(p.quantity) || 1);
-      const rem = typeof saved[p.id] === 'number' ? Math.max(0, Math.min(qty, saved[p.id])) : (typeof p.remaining === 'number' ? p.remaining : qty);
-      return {
-        id: p.id,
-        name: p.name,
-        color: p.color,
-        emoji: p.emoji || '🎁',
-        kind: p.kind || '',
-        weight: Math.max(1, Number(p.weight) || 10),
-        quantity: qty,
-        remaining: rem
-      };
-    });
-    ensureMinimumGiftStock(prizes);
-    return prizes;
-  }
-
-  function pickStandalonePrize() {
-    const avail = S.prizes.filter((p) => p.kind === 'gift-box' && p.remaining > 0 && (p.weight || 1) > 0);
-    if (!avail.length) return null;
-    const total = avail.reduce((s, p) => s + (p.weight || 1), 0);
-    let r = Math.random() * total;
-    for (const p of avail) {
-      r -= (p.weight || 1);
-      if (r <= 0) return p;
-    }
-    return avail[avail.length - 1];
-  }
-
-  function startStandaloneGrab(playerLabel) {
-    if (anim || S.phase === 'grabbing' || intro.state !== 'done') return;
-    const prize = pickStandalonePrize();
-    if (!prize) {
-      flashNotice('All gift boxes are gone! Press 🔄 to restock.');
-      return;
-    }
-    S.phase = 'grabbing';
-    S.activeLabel = playerLabel || 'Player';
-    input.x = 0; input.z = 0; tp.x = 0; tp.z = 0;
-    updateUI();
-    publishRelay({ k: 'busy', label: S.activeLabel });
-    const hook = getHookState('standalone', S.activeLabel);
-    withHookState(hook, () => startGrabAnim(prize, S.activeLabel, true, 'standalone'));
-  }
-
-  function finishStandaloneGrab(prize, playerLabel) {
-    const target = S.prizes.find((p) => p.id === prize.id);
-    if (target && target.remaining > 0) target.remaining -= 1;
-    ensureMinimumGiftStock(S.prizes);
-    saveStandaloneStock();
-    S.phase = 'result';
-    S.lastPrize = prize;
-    renderPrizes();
-    updateUI();
-    publishRelay({ k: 'win', prize: { id: prize.id, name: prize.name, emoji: prize.emoji, color: prize.color }, label: playerLabel });
-    setTimeout(() => {
-      S.phase = 'ready';
-      updateUI();
-      publishRelay({ k: 'ready' });
-    }, 3400);
-  }
-
-  // 놓침: 경품 재고는 그대로, 다시 도전할 수 있게
-  function missStandaloneGrab(playerLabel) {
-    S.phase = 'ready';
-    S.activeLabel = null;
-    updateUI();
-    flashNotice('Balls are not prizes. Grab a gift box to win!');
-    publishRelay({ k: 'miss', label: playerLabel });
-    setTimeout(() => publishRelay({ k: 'ready' }), 300);
+    flashNotice('The game API is unavailable. Reconnecting...');
   }
 
   function reportGrabOutcome(a, hasCapsule) {
-    const prize = a.grabbed && a.grabbed.prize;
+    const prize = a.prize;
     if (S.connected) {
       net.send({
         type: 'grab_done',
@@ -3061,40 +2936,26 @@
         kind: hasCapsule ? (a.kind || 'ball') : '',
         prizeId: hasCapsule && prize ? prize.id : ''
       });
-    } else if (hasCapsule && a.kind === 'gift-box' && prize) {
-      finishStandaloneGrab(prize, a.playerLabel);
-      celebrate(prize, a.playerLabel);
     } else {
-      missStandaloneGrab(a.playerLabel);
+      flashNotice('The game API is unavailable. The result was not saved.');
     }
   }
 
   function resetPrizeStock() {
     if (!window.confirm('Restock all prizes to their original quantities?')) return;
-    if (S.connected) {
-      net.send({ type: 'reset_stock', resetStock: true });
-      buildPile();
-    pourPile();
-      flashNotice('🎁 Prize stock replenished!');
-      return;
+    const adminToken = window.prompt('Enter the admin token to restock prizes:');
+    if (!adminToken) return;
+    if (!net.send({ type: 'reset_stock', resetStock: true, adminToken })) {
+      flashNotice('The game API is unavailable. Reconnecting...');
     }
-    try { localStorage.removeItem('luckygrab:stock'); } catch (e) {}
-    for (const p of S.prizes) {
-      p.remaining = p.quantity || 5;
-    }
-    saveStandaloneStock();
-    buildPile();
-    pourPile();
-    renderPrizes();
-    flashNotice('🎁 Prize stock replenished!');
   }
 
-  /* ---- ntfy.sh 공개 중계 (GitHub Pages 등 정적 웹에서 스마트폰 QR 연동) ---- */
+  /* ---- Vercel room management ---- */
   function ensureRoomCode() {
     const fromUrl = (location.search.match(/[?&]room=([A-Za-z0-9]+)/) || [])[1];
     let saved = '';
     try { saved = localStorage.getItem('luckygrab:room') || ''; } catch (e) {}
-    let room = (fromUrl || saved || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let room = (S.room || fromUrl || saved || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (room.length < 4) {
       const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
       room = '';
@@ -3105,132 +2966,20 @@
     return room;
   }
 
-  function relayTopic() {
-    return 'luckygrab-' + (S.room || 'default').toLowerCase();
-  }
-
-  function publishRelay(obj) {
-    if (S.connected || !S.room) return;
-    fetch('https://ntfy.sh/' + relayTopic(), {
-      method: 'POST',
-      body: JSON.stringify(obj),
-      headers: { 'Content-Type': 'text/plain;charset=UTF-8' }
-    }).catch(() => {});
-  }
-
-  let relayInputExpire = null;
-  let relayWs = null;
-  function connectRelay() {
-    if (S.connected) return;
-    if (relayWs) { try { relayWs.close(); } catch (_) {} relayWs = null; }
-    ensureRoomCode();
-    setupQR(null);
-    let ws;
-    try {
-      ws = new WebSocket('wss://ntfy.sh/' + relayTopic() + '/ws');
-    } catch (e) {
-      return;
-    }
-    relayWs = ws;
-    ws.onopen = () => {
-      S.relayConnected = true;
-    };
-    ws.onmessage = (ev) => {
-      if (S.connected) return;
-      let wrapper, msg;
-      try {
-        wrapper = JSON.parse(ev.data);
-        if (!wrapper || wrapper.event !== 'message' || !wrapper.message) return;
-        msg = JSON.parse(wrapper.message);
-      } catch (e) { return; }
-      if (!msg || typeof msg !== 'object') return;
-      if (msg.k === 'hello') {
-        S.controllerCount = Math.max(1, S.controllerCount);
-        S.activeLabel = msg.label || 'Phone';
-        updateUI();
-        publishRelay({ k: 'ready' });
-      } else if (msg.k === 'in') {
-        input.x = clamp(Number(msg.x) || 0, -1, 1);
-        input.z = clamp(Number(msg.z) || 0, -1, 1);
-        clearTimeout(relayInputExpire);
-        if (input.x !== 0 || input.z !== 0) {
-          relayInputExpire = setTimeout(() => { input.x = 0; input.z = 0; }, 900);
-        }
-      } else if (msg.k === 'grab') {
-        startStandaloneGrab(msg.label || 'Phone');
-      } else if (msg.k === 'settings' && msg.v) {
-        applyUiSettings(msg.v, false);
-      } else if (msg.k === 'reset_stock') {
-        try { localStorage.removeItem('luckygrab:stock'); } catch (_) {}
-        for (const p of S.prizes) p.remaining = p.quantity || 5;
-        saveStandaloneStock();
-        buildPile();
-    pourPile();
-        renderPrizes();
-        flashNotice('🎁 Prize stock replenished!');
-      } else if (msg.k === 'prizes' && Array.isArray(msg.list)) {
-        try { localStorage.setItem('luckygrab:prizes', JSON.stringify(msg.list)); } catch (_) {}
-        S.prizes = loadStandalonePrizes(msg.list);
-        buildPile();
-    pourPile();
-        renderPrizes();
-        flashNotice('🎁 Prize list updated!');
-      }
-    };
-    ws.onclose = () => {
-      S.relayConnected = false;
-      if (!S.connected && relayWs === ws) setTimeout(connectRelay, 2500);
-    };
+  function switchRoom() {
+    net.switchRoom();
   }
 
   function makeNewRoomCode() {
-    if (!window.confirm('Create a new room code?\n\nThe QR code will point to a new address.')) return;
+    if (!window.confirm('Create a new room code?\n\nThe QR code will change to a new address.')) return;
     const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
     let room = '';
     for (let i = 0; i < 6; i++) room += chars[(Math.random() * chars.length) | 0];
     try { localStorage.setItem('luckygrab:room', room); } catch (_) {}
     S.room = room;
     S.controllerCount = 0;
-    connectRelay();
+    switchRoom();
     flashNotice('🔑 New room code: ' + room);
-  }
-
-  function enableStandaloneMode() {
-    if (S.connected || S.standalone) return;
-    S.standalone = true;
-    S.phase = 'ready';
-    ensureRoomCode();
-    let customPrizes = null;
-    try {
-      const rawCustom = localStorage.getItem('luckygrab:prizes');
-      if (rawCustom) customPrizes = JSON.parse(rawCustom);
-    } catch (_) {}
-    if (Array.isArray(customPrizes) && customPrizes.length) {
-      S.prizes = loadStandalonePrizes(customPrizes);
-      buildPile();
-    pourPile();
-      renderPrizes();
-      setupQR(null);
-      updateUI();
-    } else {
-      fetch('prizes.json').then((r) => r.json()).then((raw) => {
-        if (raw && raw.subtitle) elBrandSub.textContent = raw.subtitle;
-        S.prizes = loadStandalonePrizes(Array.isArray(raw.prizes) ? raw.prizes : DEFAULT_PRIZES);
-        buildPile();
-    pourPile();
-        renderPrizes();
-        setupQR(null);
-        updateUI();
-      }).catch(() => {
-        S.prizes = loadStandalonePrizes(DEFAULT_PRIZES);
-        buildPile();
-    pourPile();
-        renderPrizes();
-        setupQR(null);
-        updateUI();
-      });
-    }
-    connectRelay();
   }
 
   /* ---- 화면 터치 패드 이벤트 ---- */
@@ -3286,7 +3035,7 @@
       active.clear();
       for (const b of dpad.querySelectorAll('.tp-btn')) b.classList.remove('active');
       syncTp();
-      tryLocalGrab('Tablet');
+      tryLocalGrab('Tablet Touch');
     });
     const unpress = () => grabBtn.classList.remove('pressed');
     grabBtn.addEventListener('pointerup', unpress);
@@ -3323,19 +3072,9 @@
       if (!ev.key) return;
       if (ev.key === 'luckygrab:uiSettings' && ev.newValue) {
         try { applyUiSettings(JSON.parse(ev.newValue), false); } catch (_) {}
-      } else if (ev.key === 'luckygrab:prizes' && ev.newValue) {
-        try {
-          S.prizes = loadStandalonePrizes(JSON.parse(ev.newValue));
-          buildPile();
-    pourPile();
-          renderPrizes();
-        } catch (_) {}
-      } else if (ev.key === 'luckygrab:stock') {
-        S.prizes = loadStandalonePrizes(S.prizes);
-        renderPrizes();
       } else if (ev.key === 'luckygrab:room' && ev.newValue && ev.newValue !== S.room) {
         S.room = ev.newValue;
-        connectRelay();
+        net.switchRoom();
       }
     });
 
@@ -3534,18 +3273,10 @@
   buildPile();
   renderPrizes();
   updateUI();
-  // GitHub Pages 또는 file:// 로 열었을 때는 기다리지 않고 즉시 태블릿 웹 단독+QR중계 모드로 시작!
-  if (/\.github\.io$/i.test(location.hostname) || location.protocol === 'file:') {
-    enableStandaloneMode();
-  } else {
-    net.connect();
-    setTimeout(() => {
-      if (!S.connected) enableStandaloneMode();
-    }, 1000);
-  }
+  net.connect();
   requestAnimationFrame(frame);
   // 화면 갱신 (연결 상태 주기 점검)
   setInterval(() => {
-    if (!S.connected && !S.standalone) updateUI();
+    if (!S.connected) updateUI();
   }, 2000);
 })();

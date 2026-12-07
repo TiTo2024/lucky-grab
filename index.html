@@ -38,7 +38,7 @@
       <div class="qr-room" id="qrRoomWrap" hidden>Room code <b id="roomCode">──────</b></div>
       <div class="qr-hint" id="qrHint">
         Scan the QR with your phone <b>camera</b>, or<br />
-        use the tablet's <b>touch pad</b> to grab a prize!
+        use the <b>touch pad</b> on the tablet to grab a prize!
       </div>
     </aside>
 
@@ -46,7 +46,7 @@
     <div class="touch-pad hidden" id="touchPad" aria-label="Touchscreen controller">
       <div class="tp-dpad" id="tpDpad">
         <button class="tp-btn up" data-dir="up" type="button" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M12 5l7 8H5z"/></svg></button>
-        <button class="tp-btn left" data-dir="left" type="button" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M5 12l8-7v14z"/></svg></button>
+            <button class="tp-btn left" data-dir="left" type="button" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M5 12l8-7v14z"/></svg></button>
         <div class="tp-hub">Control</div>
         <button class="tp-btn right" data-dir="right" type="button" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M19 12l-8 7V5z"/></svg></button>
         <button class="tp-btn down" data-dir="down" type="button" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M12 19l-7-8h14z"/></svg></button>
@@ -70,15 +70,15 @@
     <div class="corner-tools" id="cornerMenu">
       <button id="newRoomBtn" class="icon-btn" type="button" title="Create a new room code" aria-label="Create a new room code">🔑</button>
       <a href="admin.html" target="_blank" rel="noopener" class="icon-btn" title="Open admin page" aria-label="Open admin page" style="text-decoration:none">🛠️</a>
-      <button id="adminToggleBtn" class="icon-btn" type="button" title="Quick display settings (text size and QR position)" aria-label="Quick display settings">⚙️</button>
-      <button id="padToggleBtn" class="icon-btn" type="button" title="Toggle touch controls" aria-label="Toggle touch controls">🎮</button>
+      <button id="adminToggleBtn" class="icon-btn" type="button" title="Quick display settings" aria-label="Quick display settings">⚙️</button>
+      <button id="padToggleBtn" class="icon-btn" type="button" title="Toggle touch control pad" aria-label="Toggle touch control pad">🎮</button>
       <button id="qrToggleBtn" class="icon-btn" type="button" title="Resize QR code" aria-label="Resize QR code">📱</button>
-      <button id="resetStockBtn" class="icon-btn" type="button" title="Restock prizes" aria-label="Restock prizes">🔄</button>
+      <button id="resetStockBtn" class="icon-btn" type="button" title="Reset prize stock" aria-label="Reset prize stock">🔄</button>
       <button id="soundBtn" class="icon-btn" type="button" title="Toggle sound" aria-label="Toggle sound">🔈</button>
       <button id="fullBtn" class="icon-btn" type="button" title="Full screen" aria-label="Full screen">⛶</button>
     </div>
 
-    <!-- Admin settings -->
+    <!-- Admin display settings -->
     <aside class="admin-panel hidden" id="adminPanel" aria-label="Admin display settings">
       <div class="adm-head">
         <strong>⚙️ Admin Display Settings</strong>
@@ -116,7 +116,7 @@
         </select>
       </div>
       <div class="adm-row">
-        <label for="admQrPos">QR Position</label>
+        <label for="admQrPos">QR Code Position</label>
         <select id="admQrPos">
           <option value="right">Right Center (Default)</option>
           <option value="bottom-right">Bottom Right</option>
@@ -127,7 +127,7 @@
         </select>
       </div>
       <div class="adm-row">
-        <label for="admQrSize">QR Size <b id="admQrSizeVal">100%</b></label>
+        <label for="admQrSize">QR Code Size <b id="admQrSizeVal">100%</b></label>
         <input type="range" id="admQrSize" min="70" max="140" step="5" value="100">
       </div>
       <div class="adm-row switch">
@@ -169,6 +169,6 @@
 </script>
 
 <script src="vendor/qrcode.js"></script>
-<script src="js/display.js?v=202612061712-surfaces"></script>
+<script src="js/display.js?v=vercel-polling-1"></script>
 </body>
 </html>
