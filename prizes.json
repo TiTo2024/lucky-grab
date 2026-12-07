@@ -1,0 +1,64 @@
+{
+  "title": "LUCKY GRAB",
+  "subtitle": "Scan the QR code to play",
+  "grabDurationMs": 6000,
+  "prizes": [
+    {
+      "id": "americano",
+      "name": "Starbucks Americano",
+      "color": "#34d399",
+      "emoji": "☕",
+      "weight": 30,
+      "quantity": 8
+    },
+    {
+      "id": "cu3000",
+      "name": "$3 Mobile Gift Card",
+      "color": "#a78bfa",
+      "emoji": "🎟️",
+      "weight": 25,
+      "quantity": 5
+    },
+    {
+      "id": "baskin",
+      "name": "Single Regular Ice Cream",
+      "color": "#f472b6",
+      "emoji": "🍦",
+      "weight": 20,
+      "quantity": 4
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken Gift Card",
+      "color": "#f59e0b",
+      "emoji": "🍗",
+      "weight": 15,
+      "quantity": 2
+    },
+    {
+      "id": "giftcard",
+      "name": "$10 Gift Card",
+      "color": "#fbbf24",
+      "emoji": "💳",
+      "weight": 7,
+      "quantity": 2
+    },
+    {
+      "id": "airpods",
+      "name": "AirPods Pro",
+      "color": "#38bdf8",
+      "emoji": "🎧",
+      "weight": 3,
+      "quantity": 1
+    },
+    {
+      "id": "christmas-gift",
+      "name": "Christmas Gift Box",
+      "color": "#dc2626",
+      "emoji": "🎁",
+      "kind": "gift-box",
+      "weight": 10,
+      "quantity": 5
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "lucky-grab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A QR-controlled claw machine game — no dependencies required",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "reset": "node -e \"require('fs').rmSync('data/prize-state.json',{force:true});console.log('Prize stock reset to the quantities in prizes.json.')\""
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "lucky-draw",
+    "claw-machine",
+    "websocket",
+    "qr",
+    "canvas"
+  ],
+  "license": "MIT"
+}

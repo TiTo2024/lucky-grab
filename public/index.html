@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07060f" />
+<title>AR Tech Lucky Grab</title>
+<link rel="icon" href="images/BLACK%20LOGO.svg?v=202612061700" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="css/display.css?v=202612061646-logo1" />
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div class="vignette"></div>
+  <div class="ddd-mark"><img id="siteLogo" src="images/BLACK%20LOGO.svg" alt="AR Tech Lucky Grab"></div>
+
+  <div class="hud">
+    <div class="brand">
+      <div class="brand-logo">LUCKY GRAB</div>
+      <div class="brand-kicker">LUCKY GRAB</div>
+      <div class="brand-sub" id="brandSub">Scan the QR code with your phone and grab a prize!</div>
+    </div>
+
+    <div class="status" id="statusChip">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Preparing...</span>
+      <span class="queue" id="queueText"></span>
+    </div>
+
+    <aside class="qr-panel" id="qrPanel">
+      <div class="qr-head">📱 Control with Your Phone</div>
+      <div class="qr-box"><div id="qrCode"></div></div>
+      <div class="qr-url" id="qrUrl">Loading address...</div>
+      <div class="qr-room" id="qrRoomWrap" hidden>Room code <b id="roomCode">──────</b></div>
+      <div class="qr-hint" id="qrHint">
+        Scan the QR with your phone <b>camera</b>, or<br />
+        use the <b>touch pad</b> on the tablet to grab a prize!
+      </div>
+    </aside>
+
+    <!-- Tablet and touchscreen controls -->
+    <div class="touch-pad hidden" id="touchPad" aria-label="Touchscreen controller">
+      <div class="tp-dpad" id="tpDpad">
+        <button class="tp-btn up" data-dir="up" type="button" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M12 5l7 8H5z"/></svg></button>
+            <button class="tp-btn left" data-dir="left" type="button" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M5 12l8-7v14z"/></svg></button>
+        <div class="tp-hub">Control</div>
+        <button class="tp-btn right" data-dir="right" type="button" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M19 12l-8 7V5z"/></svg></button>
+        <button class="tp-btn down" data-dir="down" type="button" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M12 19l-7-8h14z"/></svg></button>
+      </div>
+      <button class="tp-grab" id="tpGrab" type="button" aria-label="Grab">
+        <span class="tp-grab-main">GRAB!</span>
+        <span class="tp-grab-sub">Grab by Touch</span>
+      </button>
+    </div>
+
+    <div class="prize-bar">
+      <div class="prize-label">🎁 Remaining Prizes</div>
+      <div class="prize-list" id="prizeList"></div>
+    </div>
+
+    <div class="keyboard-hint" id="kbHint">
+      <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Move <span>·</span> <kbd>SPACE</kbd> Grab
+    </div>
+
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="corner-tools" id="cornerMenu">
+      <button id="newRoomBtn" class="icon-btn" type="button" title="Create a new room code" aria-label="Create a new room code">🔑</button>
+      <a href="admin.html" target="_blank" rel="noopener" class="icon-btn" title="Open admin page" aria-label="Open admin page" style="text-decoration:none">🛠️</a>
+      <button id="adminToggleBtn" class="icon-btn" type="button" title="Quick display settings" aria-label="Quick display settings">⚙️</button>
+      <button id="padToggleBtn" class="icon-btn" type="button" title="Toggle touch control pad" aria-label="Toggle touch control pad">🎮</button>
+      <button id="qrToggleBtn" class="icon-btn" type="button" title="Resize QR code" aria-label="Resize QR code">📱</button>
+      <button id="resetStockBtn" class="icon-btn" type="button" title="Reset prize stock" aria-label="Reset prize stock">🔄</button>
+      <button id="soundBtn" class="icon-btn" type="button" title="Toggle sound" aria-label="Toggle sound">🔈</button>
+      <button id="fullBtn" class="icon-btn" type="button" title="Full screen" aria-label="Full screen">⛶</button>
+    </div>
+
+    <!-- Admin display settings -->
+    <aside class="admin-panel hidden" id="adminPanel" aria-label="Admin display settings">
+      <div class="adm-head">
+        <strong>⚙️ Admin Display Settings</strong>
+        <button id="adminCloseBtn" class="adm-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="adm-row">
+        <label for="admSkin">🎨 Machine Template</label>
+        <select id="admSkin">
+          <option value="neon">Lucky Neon (Default)</option>
+          <option value="concrete">Concrete Christmas (Gold/Silver)</option>
+        </select>
+      </div>
+      <div class="adm-row">
+        <label for="admView">Screen View</label>
+        <select id="admView">
+          <option value="full">Large View (Fill Machine Interior)</option>
+          <option value="machine">Show Full Machine</option>
+        </select>
+      </div>
+      <div class="adm-row">
+        <label for="admTheme">🎄 Atmosphere Template</label>
+        <select id="admTheme"></select>
+      </div>
+      <div class="adm-row">
+        <label for="admFontScale">Text Size <b id="admFontVal">100%</b></label>
+        <input type="range" id="admFontScale" min="10" max="200" step="5" value="100">
+      </div>
+      <div class="adm-row">
+        <label for="admTitlePos">Text Position</label>
+        <select id="admTitlePos">
+          <option value="top-center">Top Center (Default)</option>
+          <option value="top-left">Top Left</option>
+          <option value="top-right">Top Right</option>
+          <option value="bottom-center">Bottom Center</option>
+        </select>
+      </div>
+      <div class="adm-row">
+        <label for="admQrPos">QR Code Position</label>
+        <select id="admQrPos">
+          <option value="right">Right Center (Default)</option>
+          <option value="bottom-right">Bottom Right</option>
+          <option value="bottom-left">Bottom Left</option>
+          <option value="top-right">Top Right</option>
+          <option value="top-left">Top Left</option>
+          <option value="bottom-center">Bottom Center</option>
+        </select>
+      </div>
+      <div class="adm-row">
+        <label for="admQrSize">QR Code Size <b id="admQrSizeVal">100%</b></label>
+        <input type="range" id="admQrSize" min="70" max="140" step="5" value="100">
+      </div>
+      <div class="adm-row switch">
+        <label for="admQrVis">Show QR Code</label>
+        <input type="checkbox" id="admQrVis" checked>
+      </div>
+      <div class="adm-actions">
+        <button id="admResetUiBtn" class="adm-btn" type="button">Restore Defaults</button>
+        <button id="admResetStockBtn" class="adm-btn primary" type="button">🎁 Restock Prizes</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="banner" id="banner">
+    <div class="banner-glow" id="bannerGlow"></div>
+    <div class="banner-card">
+      <div class="banner-kicker" id="bannerKicker">You Won!</div>
+      <div class="banner-prize" id="bannerPrize">Prize Name</div>
+      <div class="banner-player" id="bannerPlayer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Toggle the admin menu and close it when an option or the page is clicked.
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('menuBtn'), menu = document.getElementById('cornerMenu');
+    function setOpen(v) { menu.classList.toggle('open', v); btn.classList.toggle('open', v); btn.setAttribute('aria-expanded', v ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function () { setTimeout(function () { setOpen(false); }, 120); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target) && e.target !== btn) setOpen(false); });
+  });
+</script>
+<script>
+  (function () {
+    var logo = document.getElementById('siteLogo');
+    if (logo) logo.src = 'images/BLACK%20LOGO.svg?v=' + Date.now();
+  })();
+</script>
+
+<script src="vendor/qrcode.js"></script>
+<script src="js/display.js?v=202612061712-surfaces"></script>
+</body>
+</html>

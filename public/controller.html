@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#08060f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>AR Tech Lucky Grab · Controller</title>
+<link rel="icon" href="images/BLACK%20LOGO.svg?v=202612061700" type="image/svg+xml" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;700;900&display=swap" />
+<link rel="stylesheet" href="css/controller.css?v=202612061557" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="logo">LUCKY <span>GRAB</span></div>
+    <button class="room-chip" id="roomChip" type="button" title="Change room code" hidden>
+      Room <b id="roomLabel">──────</b>
+    </button>
+    <div class="pill" id="connPill">
+      <span class="dot"></span>
+      <span id="connText">Connecting...</span>
+    </div>
+  </header>
+
+  <div class="turn" id="turnCard">
+    <div class="turn-kicker" id="turnKicker">SMARTPHONE CONTROLLER</div>
+    <div class="turn-title" id="turnTitle">Connecting...</div>
+    <div class="turn-sub" id="turnSub">Please wait</div>
+  </div>
+
+  <main class="controls">
+    <div class="dpad" id="dpad">
+      <button class="dbtn up" data-dir="up" aria-label="Forward">
+        <svg viewBox="0 0 24 24"><path d="M12 5l7 8H5z"/></svg>
+      </button>
+      <button class="dbtn left" data-dir="left" aria-label="Left">
+        <svg viewBox="0 0 24 24"><path d="M5 12l8-7v14z"/></svg>
+      </button>
+      <div class="hub"><span id="hubText">Claw</span></div>
+      <button class="dbtn right" data-dir="right" aria-label="Right">
+        <svg viewBox="0 0 24 24"><path d="M19 12l-8 7V5z"/></svg>
+      </button>
+      <button class="dbtn down" data-dir="down" aria-label="Backward">
+        <svg viewBox="0 0 24 24"><path d="M12 19l-7-8h14z"/></svg>
+      </button>
+    </div>
+
+    <button class="grab" id="grabBtn" aria-label="Grab">
+      <span class="grab-ring"></span>
+      <span class="grab-label">GRAB</span>
+      <span class="grab-sub">Grab!</span>
+    </button>
+  </main>
+
+  <div class="foot" id="foot">Hold a direction to keep the claw moving</div>
+
+  <div class="overlay" id="overlay">
+    <div class="win-card">
+      <div class="win-kicker">You Won!</div>
+      <div class="win-prize" id="winPrize">Prize</div>
+      <div class="win-sub" id="winSub"></div>
+      <button class="win-close" id="winClose">OK</button>
+    </div>
+  </div>
+
+  <!-- Room code entry when the controller URL is opened without a QR code -->
+  <div class="overlay" id="joinOverlay">
+    <div class="win-card">
+      <div class="win-kicker">🔑 ROOM CODE</div>
+      <div class="win-prize" style="font-size:22px;margin:8px 0">Enter the room code</div>
+      <div class="win-sub">Enter the room code displayed below the QR on the tablet or main screen.</div>
+      <input id="joinInput" class="join-input" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Example: K7M2PQ" />
+      <button class="win-close" id="joinBtn" type="button">Join this room</button>
+    </div>
+  </div>
+
+  <!-- Player name -->
+  <div class="overlay" id="studentOverlay">
+    <div class="win-card">
+      <div class="win-kicker">PLAYER NAME</div>
+      <div class="win-prize" style="font-size:22px;margin:8px 0">Who is grabbing?</div>
+      <div class="win-sub">Enter your name to join the game.</div>
+      <input id="stuName" class="join-input" maxlength="24" autocomplete="name" spellcheck="false" placeholder="Your name" />
+      <div class="win-sub" id="stuMsg" style="min-height:1.4em;margin-top:8px;color:#FFD600"></div>
+      <button class="win-close" id="stuBtn" type="button">Confirm and Start</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="blocker" id="blocker">
+    <div class="blocker-inner">
+      <div class="spin"></div>
+      <div class="blocker-text">Connecting to the server...</div>
+      <div class="blocker-sub">Please make sure the main screen is running</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/lucky-points.js?v=202612061557"></script>
+<script src="js/controller.js?v=202612061557"></script>
+</body>
+</html>
